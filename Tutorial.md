@@ -4,7 +4,7 @@ Line Follow Bot is a node where a turtlebot follows a white line that is in fron
 
 # 2. Pre-requisites
 ***
-Required: Kobuki Turtlebot, and a RGB-D sensor
+Required: Kobuki Turtlebot, and a ASUS RGB-D sensor
 
 First, make sure you have ROS kinetic installed on your machine, follow the [tutorial](http://wiki.ros.org/kinetic/Installation/Ubuntu) on ROS wiki.
 
@@ -15,6 +15,9 @@ After ROS is installed clone the GitHub repository onto the root of your compute
 `git clone https://github.com/Malcolm1998/CS412T1C2.git`
 
 Once you have downloaded the repo, you will have everything you need to run the program.  The repo also has all the source code for the node.  You do not need to move the folder anywhere special as there is no launch file.
+
+## 2.1 Camera Placement
+Place the ASUS camera on the usual spot the camera is placed for most other demos and competition. That is in the back of the robot facing the front of the robot. However, make sure the camera is tilted down so that a tiny row of black from the turtlebot can be seen at the bottom of the video produced by the camera. Lastly, make sure the camera's tilt is anchored as it likes to to tilt up if the robot vibrates.
 
 # 3. Execution
 ***
@@ -41,9 +44,9 @@ There are three optional files.  First is roscore, which is the core service of 
 
 Assuming everything is running, you are now good to go!  Make sure you execute `./line_follower.py` last, otherwise your turtlebot will take off on you before you're ready!  Make sure to have a seatbelt nearby if your laptop is seated on top of the robot.
 
-# 4. Concepts and Code
+# 4. State Machine
 ***
-## 4.1 State Machines
+![Screenshot from 2019-10-17 22-12-41](https://user-images.githubusercontent.com/35471549/67065401-66acd000-f12b-11e9-9549-6609e8845022.png)
 
 There are two states in the state machine.  The forward state, and the wait state.  The two states transition between each other by using the Logitech controller.  Simply press the green 'A' button.  The forward state is initialized with a maximum following distance of 3.
 
@@ -52,7 +55,7 @@ There are two states in the state machine.  The forward state, and the wait stat
 >         smach.StateMachine.add('FORWARD', Forward(follow_distance=3),
 >                                transitions={'wait': 'WAIT', 'done': 'DONE'})
 
-## 4.2 The Special Events: Event One
+## 4.1 Nested State Machine: EVENT_ONE
 
 The first special event that follow_line_bot performs is...
 
@@ -60,7 +63,7 @@ The first special event that follow_line_bot performs is...
 >         line two 
 >         line three
 
-## 4.3 The Special Events: Event Two
+## 4.2 Nested State Machine: EVENT_TWO
 
 The first special event that follow_line_bot performs is...
 
@@ -68,17 +71,9 @@ The first special event that follow_line_bot performs is...
 >         line two 
 >         line three
 
-## 4.4 The Special Events: Event Three
+## 4.3 Nested State Machine: EVENT_THREE
 
 The first special event that follow_line_bot performs is...
-
->    this is example code 
->         line two 
->         line three
-
-## 4.5 Other stuff we want to touch on...
-
-Standard introduction for stuff...
 
 >    this is example code 
 >         line two 
