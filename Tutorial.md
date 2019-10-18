@@ -57,11 +57,7 @@ There are three states in this nested state machine: ROTATE_LEFT, COUNT, ROTATE_
 
 ## 4.2 Nested State Machine: EVENT_TWO
 
-The first special event that follow_line_bot performs is...
-
->    this is example code 
->         line two 
->         line three
+There are five states in this nested state machine: ROTATE_LEFT, FOLLOW, STOP, CHECK, ROTATE_180. The state machine begins at ROTATE_LEFT, where the robot turns 90 degrees left to face the detour white line. The state machine then transitions to FOLLOW, which is exactly the same as FOLLOW_LINE state. The state machine then transitions to STOP, which is also very similar to STOP in the default behaviour. After the robot stops, the robot will be facing the board with shapes. Which means the state machine will transition to CHECK. CHECK makes the robot produce a certain amount of sounds based off how many shapes it sees. CHECK also stores the shape of the green cutout. After checking the state machine then transitions to ROTATE_180, where the robot turns 180 degrees to face the detour line. The state machine then transitions back to FOLLOW, to follow the detour line back to the main line. Then, once again, the state machine transitions to STOP, to stop on the main white line. the state machine, will once again transition to ROTATE_LEFT, so that the robot faces the main white line, putting the robot back on track. Lasty, the state machine transitions to SUCCESS2
 
 ## 4.3 Nested State Machine: EVENT_THREE
 
