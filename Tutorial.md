@@ -53,11 +53,7 @@ The FOLLOW_LINE state and WAIT state that are not in a nested state machine is t
 
 ## 4.1 Nested State Machine: EVENT_ONE
 
-The first special event that follow_line_bot performs is...
-
->    this is example code 
->         line two 
->         line three
+There are three states in this nested state machine: ROTATE_LEFT, COUNT, ROTATE_RIGHT. The state machine begins at ROTATE_LEFT, where the robot turns 90 degrees left to face the tubes. The state machine then transitions to COUNT, where the the robot produces a certain amount of sounds based off how many individual red shapes it sees. Then the state machine transitions to ROTATE_RIGHT, where the robot turns 90 degrees right to face the white line. Lasty, the state machine transitions to SUCCESS1
 
 ## 4.2 Nested State Machine: EVENT_TWO
 
@@ -76,4 +72,4 @@ The first special event that follow_line_bot performs is...
 >         line three
 
 ## 4.4 Other Infomation
-DONE, DONE1, DONE2 and DONE3 states are used for ending the program when the user presses ctrl-c. DONE actually ends the program, but DONE1, DONE2, DONE3 stop their respective nested state machine before moving the robot state to DONE. SUCCESS1, SUCCESS2 and SUCCESS3 are used when a nested state machine event is done. The SUCCESS states move the robot state to the default FOLLOW_LINE state.
+DONE, DONE1, DONE2 and DONE3 states are used for ending the program when the user presses ctrl-c. DONE actually ends the program, but DONE1, DONE2, DONE3 stop their respective nested state machine before moving the robot state to DONE. SUCCESS1, SUCCESS2 and SUCCESS3 are used when a nested state machine event is done. The SUCCESS states transitions the state machine to the default FOLLOW_LINE state.
