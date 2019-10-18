@@ -43,20 +43,13 @@ There are three optional files.  First is roscore, which is the core service of 
 
 `rosrun smach_viewer smach_viewer.py`
 
-Assuming everything is running, you are now good to go!  Make sure you execute `./line_follower.py` last and when the robot is at the start position of the course, otherwise your turtlebot will take off on you before you're ready!  Make sure to have a seatbelt nearby if your laptop is seated on top of the robot. It is also worth noting that the robot can only do one full lap, but it will attempt and fail to do more.
+Assuming everything is running, you are now good to go!  Make sure you execute `./line_follower.py` last and when the robot is at the start position of the course, otherwise your turtlebot will take off on you before you're ready!  Make sure to have a seatbelt nearby if your laptop is seated on top of the robot. It is also worth noting that the robot can only do one full lap, but it will attempt and fail to do more. To stop the robot press ctrl-c.
 
 # 4. State Machine
 ***
 ![Screenshot from 2019-10-17 22-12-41](https://user-images.githubusercontent.com/35471549/67065401-66acd000-f12b-11e9-9549-6609e8845022.png)
 
-The FOLLOW_LINE state and WAIT state that are not in a nested state machine is the default behaviour of the robot if it does not detect any red lines that represent an event. FOLLOW_LINE will follow the white line 
-
-There are two states in the state machine.  The forward state, and the wait state.  The two states transition between each other by using the Logitech controller.  Simply press the green 'A' button.  The forward state is initialized with a maximum following distance of 3.
-
->         smach.StateMachine.add('WAIT', Wait(),
->                                transitions={'start': 'FORWARD', 'done': 'DONE'})
->         smach.StateMachine.add('FORWARD', Forward(follow_distance=3),
->                                transitions={'wait': 'WAIT', 'done': 'DONE'})
+The FOLLOW_LINE state and WAIT state that are not in a nested state machine is the default behaviour of the robot, if it does not detect any red lines that represent an event. The program will start on the FOLLOW_LINE state. The FOLLOW_LINE state will make the robot follow the white line until it detects enough red pixels. When it does detect enough red pixels, the robot transfers into the WAIT state. The WAIT state keeps track of and increments the number of red tapes detected. When FOLLOW_LINE goes to the WAIT state, the number of red tapes detected goes up by one, and the robot follows the line a little longer and stops. Depending on the red tap count the robot will either switch back to the FOLLOW_LINE state or to one of the nested state machine events.
 
 ## 4.1 Nested State Machine: EVENT_ONE
 
@@ -81,3 +74,6 @@ The first special event that follow_line_bot performs is...
 >    this is example code 
 >         line two 
 >         line three
+
+## 4.4 Other Infomation
+DONE, DONE1, DONE2 and DONE3 states are used for ending the program when the user presses ctrl-c. DONE actually ends the program, but DONE1, DONE2, DONE3 stop their respective nested state machine before moving the robot state to DONE. SUCCESS1, SUCCESS2 and SUCCESS3 are used when a nested state machine event is done. The SUCCESS states move the robot state to the default FOLLOW_LINE state.
