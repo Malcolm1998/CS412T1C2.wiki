@@ -16,12 +16,13 @@ After ROS is installed clone the GitHub repository onto the root of your compute
 
 Once you have downloaded the repo, you will have everything you need to run the program.  The repo also has all the source code for the node.  You do not need to move the folder anywhere special as there is no launch file.
 
-## 2.1 Camera Placement
-Place the ASUS camera on the usual spot the camera is placed for most other demos and competition. That is in the back of the robot facing the front of the robot. However, make sure the camera is tilted down so that a tiny row of black from the turtlebot can be seen at the bottom of the video produced by the camera. Lastly, make sure the camera's tilt is anchored as it likes to to tilt up if the robot vibrates.
+The ASUS camera must be placed a certain way. Place the camera at the usual spot the camera is placed in for most demos and competition. That is in the back of the robot, facing the front of the robot. However, make sure the camera is tilted down so that a tiny row of black from the turtlebot can be seen at the bottom of the video produced by the camera. Lastly, make sure the camera's tilt is anchored as it likes to to tilt up if the robot vibrates.
+
+Lastly the lights should be slightly dimmed from their maximum brightness
 
 # 3. Execution
 ***
-You will need at least three terminals to run the program.  There are three more optional programs you can run.  Here are the three launch files you definitely need.  
+You will need at least three terminals to run the program.  There are three more optional programs you can run.  Here are the three commands you will definitely have to run.  
 
 `roslaunch turtlebot_bringup minimal.launch`
 
@@ -42,11 +43,13 @@ There are three optional files.  First is roscore, which is the core service of 
 
 `rosrun smach_viewer smach_viewer.py`
 
-Assuming everything is running, you are now good to go!  Make sure you execute `./line_follower.py` last, otherwise your turtlebot will take off on you before you're ready!  Make sure to have a seatbelt nearby if your laptop is seated on top of the robot.
+Assuming everything is running, you are now good to go!  Make sure you execute `./line_follower.py` last and when the robot is at the start position of the course, otherwise your turtlebot will take off on you before you're ready!  Make sure to have a seatbelt nearby if your laptop is seated on top of the robot. It is also worth noting that the robot can only do one full lap, but it will attempt and fail to do more.
 
 # 4. State Machine
 ***
 ![Screenshot from 2019-10-17 22-12-41](https://user-images.githubusercontent.com/35471549/67065401-66acd000-f12b-11e9-9549-6609e8845022.png)
+
+The FOLLOW_LINE state and WAIT state that are not in a nested state machine is the default behaviour of the robot if it does not detect any red lines that represent an event. FOLLOW_LINE will follow the white line 
 
 There are two states in the state machine.  The forward state, and the wait state.  The two states transition between each other by using the Logitech controller.  Simply press the green 'A' button.  The forward state is initialized with a maximum following distance of 3.
 
